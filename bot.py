@@ -5,7 +5,9 @@ from keyboards.reply import reply_keyboard
 from keyboards.inline import inline_keyboard
 from keyboards.remove import remove_keyboard
 
-API_TOKEN = "8161623143:AAHnWdKR_lWNcqv-M_y3TEELZhq1hw-tU9k"
+import os
+
+API_TOKEN = os.getenv("BOT_TOKEN")
 
 loop = asyncio.get_event_loop()
 bot = Bot(token=API_TOKEN)
@@ -48,4 +50,5 @@ async def callback_btn2(callback: types.CallbackQuery):
 
 
 if __name__ == "__main__":
+
     executor.start_polling(dp, skip_updates=True)
